@@ -8021,7 +8021,7 @@ palette = [
   "#a89bb9",
 ]
 
-[modus-operandi]
+[modus_operandi]
 src = [
   "https://github.com/protesilaos/modus-themes/blob/main/modus-themes.el",
   "https://github.com/protesilaos/my-website/blob/main/_pages/emacs/modus-themes-colors.md",
@@ -8151,7 +8151,7 @@ palette = [
   "#efd3f5",
 ]
 
-[modus-vivendi]
+[modus_vivendi]
 src = [
   "https://github.com/protesilaos/modus-themes/blob/main/modus-themes.el",
   "https://github.com/protesilaos/my-website/blob/main/_pages/emacs/modus-themes-colors.md",
