@@ -191,6 +191,14 @@
     hexDraft = color;
   }
 
+  function removeColor(index) {
+    const colors = app.palette.colors.filter((_, i) => i !== index);
+    if (!colors.length) return;
+    setCustomColors(colors);
+    activeColor = activeColor === null ? null : Math.min(index, colors.length - 1);
+    hexDraft = activeColor === null ? "" : colors[activeColor];
+  }
+
 </script>
 
 <svelte:window
@@ -260,10 +268,16 @@
         class:active={activeColor === i}
         type="button"
         style:background={color}
-        title="Edit {color}"
+        title="Edit {color} (Delete to remove)"
         aria-label="Edit color {i + 1}: {color}"
         aria-expanded={activeColor === i}
         onclick={() => editColor(i)}
+        onkeydown={(e) => {
+          if (e.key === "Delete" || e.key === "Backspace") {
+            e.preventDefault();
+            removeColor(i);
+          }
+        }}
       ></button>
     {/each}
     <button
@@ -279,6 +293,14 @@
     <div class="color-picker">
       <div class="picker-meta">
         <span>Color {activeColor + 1}</span>
+        <button
+          class="link remove-color"
+          type="button"
+          disabled={app.palette.colors.length < 2}
+          onclick={() => removeColor(activeColor)}
+        >
+          remove
+        </button>
         <input
           class:invalid={!normalizeHex(hexDraft)}
           type="text"
@@ -520,6 +542,18 @@
     font-size: 9px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+  }
+
+  .remove-color {
+    margin-left: auto;
+    font: inherit;
+    text-transform: inherit;
+  }
+
+  .remove-color:disabled {
+    color: var(--grey-600);
+    text-decoration: none;
+    cursor: default;
   }
 
   .picker-meta input {
